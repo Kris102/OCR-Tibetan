@@ -20,7 +20,22 @@ What it reads from the caption:
 ང་ཚོས་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།
 ```
 
-It is not always this clean, so give the result a quick check.
+It also reads flat photos of printed pages, like this one from a prayer book:
+
+![Six lines of black Tibetan print on a page](examples/page.jpg)
+
+What it reads:
+
+```
+རང་གཞན་དོན་གཉིས་ལྷན་གྱིས་གྲུབ་པར་ཤོག་། གང་དུ་སྐྱེས་པའི་སྐྱེ་
+བ་ཐམས་ཅད་དུ། མཐོ་རིས་ཡོན་ཏན་བདུན་ལྡན་ཐོབ་པར་ཤོག་ སྐྱེས་
+མ་ཐག་ཏུ་ཆོས་དང་འཕྲད་གྱུར་ཅིག་ ཚུལ་བཞིན་སྒྲུབ་པའི་རང་དབང་
+ཡོད་པར་ཤོག་། དེར་ཡང་བླ་མ་དམ་པ་མཉེས་བྱེད་ཅིང་། །ཉིན་དང་
+མཚན་དུ་ཆོས་ལ་སྤྱོད་པར་ཤོག་། ཆོས་རྟོགས་ནས་ནི་སྙིང་པོའི་དོན་
+གྲུབ་སྟེ། ཚེ་དེར་སྲིད་པའི་རྒྱ་མཚོ་བརྒལ་བར་ཤོག་ སྲིད་པར་དམ་
+```
+
+It is not perfect: in the first line, ལྷུན came out as ལྷན, and a few of the ། marks are missing. Always give the result a quick check.
 
 ## Install
 
