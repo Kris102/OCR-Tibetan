@@ -43,13 +43,13 @@ final class Files: NSObject, WKURLSchemeHandler {
         return try await web.callAsyncJavaScript("return await readTibetan(lines)", arguments: ["lines": l], contentWorld: .page) as? String ?? ""
     }
 
-    /// Runs the picture cleaner two ways, at three sizes and three margins.
+    /// Runs the picture cleaner two ways, at several sizes and margins.
     nonisolated static func clean(_ picture: URL) async throws -> [String: [String]] {
         try await withCheckedThrowingContinuation { k in
             DispatchQueue.global(qos: .userInitiated).async {
                 let fm = FileManager.default, tmp = fm.temporaryDirectory.appendingPathComponent("ocr-tibetan-" + UUID().uuidString)
                 var jobs: [(String, String, String)] = []
-                for m in ["plain", "busy"] { for h in ["40", "72", "96"] { for p in ["12", "20", "30"] { jobs.append((m, h, p)) } } }
+                for m in ["plain", "busy"] { for (h, p) in [("40", "12"), ("56", "12"), ("56", "20"), ("72", "12"), ("72", "20"), ("96", "12"), ("96", "20")] { jobs.append((m, h, p)) } }
                 var out: [String: [String]] = [:], failed = false; let lock = NSLock()
                 DispatchQueue.concurrentPerform(iterations: jobs.count) { i in
                     let (m, h, p) = jobs[i], name = "\(m)/\(h)-\(p)", dir = tmp.appendingPathComponent(name)

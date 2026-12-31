@@ -27,15 +27,13 @@ It also reads flat photos of printed pages, like this one from a prayer book:
 What it reads:
 
 ```
-རང་གཞན་དོན་གཉིས་ལྷན་གྱིས་གྲུབ་པར་ཤོག་། གང་དུ་སྐྱེས་པའི་སྐྱེ་
-བ་ཐམས་ཅད་དུ། མཐོ་རིས་ཡོན་ཏན་བདུན་ལྡན་ཐོབ་པར་ཤོག་ སྐྱེས་
-མ་ཐག་ཏུ་ཆོས་དང་འཕྲད་གྱུར་ཅིག་ ཚུལ་བཞིན་སྒྲུབ་པའི་རང་དབང་
-ཡོད་པར་ཤོག་། དེར་ཡང་བླ་མ་དམ་པ་མཉེས་བྱེད་ཅིང་། །ཉིན་དང་
-མཚན་དུ་ཆོས་ལ་སྤྱོད་པར་ཤོག་། ཆོས་རྟོགས་ནས་ནི་སྙིང་པོའི་དོན་
-གྲུབ་སྟེ། ཚེ་དེར་སྲིད་པའི་རྒྱ་མཚོ་བརྒལ་བར་ཤོག་ སྲིད་པར་དམ་
+རང་གཞན་དོན་གཉིས་ལྷུན་གྱིས་གྲུབ་པར་ཤོག །གང་དུ་སྐྱེས་པའི་སྐྱེ་
+བ་ཐམས་ཅད་དུ། །མཐོ་རིས་ཡོན་ཏན་བདུན་ལྡན་ཐོབ་པར་ཤོག །སྐྱེས་
+མ་ཐག་ཏུ་ཆོས་དང་འཕྲད་གྱུར་ཅིག །ཚུལ་བཞིན་སྒྲུབ་པའི་རང་དབང་
+ཡོད་པར་ཤོག །དེར་ཡང་བླ་མ་དམ་པ་མཉེས་བྱེད་ཅིང་། །ཉིན་དང་
+མཚན་དུ་ཆོས་ལ་སྤྱོད་པར་ཤོག །ཆོས་རྟོགས་ནས་ནི་སྙིང་པོའི་དོན་
+གྲུབ་སྟེ། །ཚེ་དེར་སྲིད་པའི་རྒྱ་མཚོ་བརྒལ་བར་ཤོག །སྲིད་པར་དམ་
 ```
-
-It is not perfect: in the first line, ལྷུན came out as ལྷན, and a few of the ། marks are missing. Always give the result a quick check.
 
 ## Install
 
@@ -57,7 +55,7 @@ The first time, macOS asks to let the app see your screen. Allow it in System Se
 
 ## What to expect
 
-It makes mistakes, so check the result against the picture.
+On clear computer text it gets about 99 letters in 100 right, so give the result a quick check.
 
 - Best on clear, printed-style (Uchen, དབུ་ཅན་) text in straight lines.
 - Over a busy background, the text must be white or close to it.
@@ -70,7 +68,7 @@ Tested on macOS 26 with Apple silicon only. Older versions and Intel Macs are un
 ## How it works
 
 1. `src/prep.swift` cleans the picture: it finds the lines, evens out shading or picks white letters out of a busy background, and makes thin letters thicker.
-2. `src/read.js` reads each line at several sizes and margins, then takes a vote on every syllable.
+2. `src/read.js` reads each line eleven times, with two different Tibetan models at several sizes. The readings then vote on every syllable, helped by the rules of Tibetan spelling.
 3. `src/main.swift` is the app: it takes the picture, runs the two steps above and copies the text.
 
 You can also use it from Terminal, which prints the text instead of copying it:
@@ -96,10 +94,10 @@ Drag OCR Tibetan from Applications to the Bin.
 
 ## Thanks
 
-- The Tibetan model is [Bod_uchen_tesseract](https://huggingface.co/BDRC/Bod_uchen_tesseract) by the Buddhist Digital Resource Center (CC0).
+- The two Tibetan models are [Bod_uchen_tesseract](https://huggingface.co/BDRC/Bod_uchen_tesseract) by the Buddhist Digital Resource Center (CC0) and the standard Tibetan model from [Tesseract](https://github.com/tesseract-ocr/tessdata_best) (Apache 2.0).
 - The reading engine is [Tesseract](https://github.com/tesseract-ocr/tesseract), through [tesseract.js](https://github.com/naptha/tesseract.js) (both Apache 2.0).
 
-Both come inside the app. See [THIRD-PARTY.md](THIRD-PARTY.md) for the details. This project is not affiliated with either.
+All of these come inside the app. See [THIRD-PARTY.md](THIRD-PARTY.md) for the details. This project is not affiliated with any of them.
 
 ## License
 

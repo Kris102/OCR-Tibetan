@@ -1,5 +1,5 @@
 node_modules/
 dist/
 *.traineddata
-model.part
+*.part
 .DS_Store

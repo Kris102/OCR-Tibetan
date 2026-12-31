@@ -2,7 +2,8 @@
 
 | Part | By | Licence |
 |---|---|---|
-| [Bod_uchen_tesseract](https://huggingface.co/BDRC/Bod_uchen_tesseract), the Tibetan model | Buddhist Digital Resource Center | CC0 1.0 |
+| [Bod_uchen_tesseract](https://huggingface.co/BDRC/Bod_uchen_tesseract), a Tibetan model | Buddhist Digital Resource Center | CC0 1.0 |
+| [tessdata_best](https://github.com/tesseract-ocr/tessdata_best), the standard Tibetan model | the Tesseract project | Apache 2.0 |
 | [tesseract.js](https://github.com/naptha/tesseract.js) and [tesseract.js-core](https://github.com/naptha/tesseract.js-core) | their authors | Apache 2.0 |
 | [Tesseract](https://github.com/tesseract-ocr/tesseract), inside tesseract.js-core | its authors | Apache 2.0 |
 | [Leptonica](http://www.leptonica.org), inside tesseract.js-core | Dan Bloomberg | BSD 2-Clause |
