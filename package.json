@@ -1,0 +1,8 @@
+{
+  "name": "ocr-tibetan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drag over Tibetan text on your Mac's screen and get it as text",
+  "license": "MIT",
+  "dependencies": { "tesseract.js": "7.0.0" }
+}

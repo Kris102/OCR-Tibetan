@@ -1,0 +1,4 @@
+node_modules/
+*.traineddata
+src/prep
+.DS_Store
