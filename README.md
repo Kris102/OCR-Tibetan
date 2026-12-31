@@ -17,10 +17,10 @@ It works on plain text, and on white text over a busy background, like this:
 What it reads from the caption:
 
 ```
-ང་ཆོས་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།
+ང་ཚོས་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།
 ```
 
-One letter is wrong here: ཚོས came out as ཆོས. That is a typical slip, so give the result a quick check.
+It is not always this clean, so give the result a quick check.
 
 ## Install
 
@@ -47,7 +47,8 @@ It makes mistakes, so check the result against the picture.
 - Best on clear, printed-style (Uchen, དབུ་ཅན་) text in straight lines.
 - Over a busy background, the text must be white or close to it.
 - Similar letters can be mixed up, small marks such as the one under གྲྭ can be missed, and very small text is harder.
-- Handwriting and Umê (དབུ་མེད་) are not supported.
+- Photos of a page need straight, level lines. Drag over one page or a few lines, not a whole open book.
+- Neat handwritten Uchen sometimes works. Umê (དབུ་མེད་) is not supported.
 
 Tested on macOS 26 with Apple silicon only. Older versions and Intel Macs are untested; reports are welcome.
 

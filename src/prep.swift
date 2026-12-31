@@ -63,6 +63,11 @@ var L:[(Int,Int)]=[],s = -1;for y in 0...H{let on=y<H&&ink[y]>0;if on&&s<0{s=y}e
 let big=L.map{$0.1-$0.0}.max() ?? 0;var M:[(Int,Int)]=[]
 for l in L{if let k=M.last,l.0-k.1<=max(1,big/8)||(l.1-l.0<big/3&&l.0-k.1<big/3){M[M.count-1].1=l.1}else{M.append(l)}}
 M=M.filter{$0.1-$0.0>=max(8,big/3)}
+// lines whose letters touch come out as one tall line: cut it where there is least ink
+if M.count>=3{let med=M.map{$0.1-$0.0}.sorted()[(M.count-1)/2];M=M.flatMap{l->[(Int,Int)] in
+ let h=l.1-l.0,n=Int((Double(h)/Double(med)).rounded());if n<2||Double(h)<1.6*Double(med){return [l]}
+ var c=[l.0];for k in 1..<n{let m=l.0+k*h/n,w=max(1,h/n/4);c.append((m-w...m+w).min{ink[$0]<ink[$1]}!)};c.append(l.1)
+ return (0..<n).map{(c[$0],c[$0+1])}}}
 let target=Double(a.count>4 ? a[4]:"72")!
 var i=0
 var src=g;let full=CGContext(data:&src,width:W,height:H,bitsPerComponent:8,bytesPerRow:W,space:CGColorSpaceCreateDeviceGray(),bitmapInfo:0)!.makeImage()!

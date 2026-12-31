@@ -1,6 +1,6 @@
 {
   "name": "ocr-tibetan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Drag over Tibetan text on your Mac's screen and get it as text",
   "license": "MIT",
