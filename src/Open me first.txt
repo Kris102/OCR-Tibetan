@@ -1,0 +1,13 @@
+OCR Tibetan
+
+1. Drag OCR Tibetan onto Applications.
+
+2. Open it from Applications. The first time, your Mac says it can't check
+   the app. That is because it is free and not registered with Apple.
+   Click Done, then open System Settings > Privacy & Security, scroll down
+   and click Open Anyway. You only do this once.
+
+3. Your Mac then asks to let the app see your screen. Allow it, and open the
+   app again.
+
+After that: open it, drag a box around Tibetan text, and paste.

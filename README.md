@@ -8,7 +8,7 @@
 
 Copy Tibetan text off your Mac's screen. Drag a box around the text, and it is on your clipboard, ready to paste.
 
-macOS can already copy text out of pictures, but not Tibetan. This fills that gap. It is free and works offline once installed; your screenshots never leave your Mac.
+macOS can already copy text out of pictures, but not Tibetan. This fills that gap. It is free and works offline; your screenshots never leave your Mac.
 
 It works on plain text, and on white text over a busy background, like this:
 
@@ -24,15 +24,11 @@ One letter is wrong here: ཚོས came out as ཆོས. That is a typical sli
 
 ## Install
 
-You need a Mac with [Node](https://nodejs.org) and Apple's Command Line Tools (`xcode-select --install`).
+1. Download **OCR-Tibetan.dmg** from the [latest release](https://github.com/Kris102/OCR-Tibetan/releases/latest).
+2. Open it and drag **OCR Tibetan** onto **Applications**.
+3. Open it from Applications. The first time, your Mac says it can't check the app, because it is free and not registered with Apple. Click Done, then go to System Settings → Privacy & Security, scroll down and click **Open Anyway**. You only do this once.
 
-```bash
-git clone https://github.com/Kris102/OCR-Tibetan.git
-cd OCR-Tibetan
-./install.sh
-```
-
-The installer downloads about 60 MB in total, builds the app on your Mac, and puts it in the Applications folder inside your home folder. It does not need your password.
+Nothing else to install. It needs macOS 13 or later, on Apple silicon or Intel.
 
 ## Use
 
@@ -53,34 +49,41 @@ It makes mistakes, so check the result against the picture.
 - Similar letters can be mixed up, small marks such as the one under གྲྭ can be missed, and very small text is harder.
 - Handwriting and Umê (དབུ་མེད་) are not supported.
 
-Developed on macOS 26 with Apple silicon and Node 26. Other versions are untested; reports are welcome.
+Tested on macOS 26 with Apple silicon only. Older versions and Intel Macs are untested; reports are welcome.
 
 ## How it works
 
 1. `src/prep.swift` cleans the picture: it finds the lines, evens out shading or picks white letters out of a busy background, and makes thin letters thicker.
 2. `src/read.js` reads each line at several sizes and margins, then takes a vote on every syllable.
-3. `src/ocr.sh` ties these together and copies the result.
+3. `src/main.swift` is the app: it takes the picture, runs the two steps above and copies the text.
 
-To use it from a script:
+You can also use it from Terminal, which prints the text instead of copying it:
 
 ```bash
-"$HOME/Library/Application Support/OCR Tibetan/ocr.sh" picture.png
+"/Applications/OCR Tibetan.app/Contents/MacOS/OCR Tibetan" picture.png
 ```
 
-`./test.sh` checks the installed copy against the example pictures.
+## Build it yourself
+
+You need [Node](https://nodejs.org) and Apple's Command Line Tools (`xcode-select --install`).
+
+```bash
+./build.sh
+./test.sh
+```
+
+The app and the DMG end up in `dist`. `test.sh` checks the app against the example pictures.
 
 ## Remove
 
-```bash
-./uninstall.sh
-```
+Drag OCR Tibetan from Applications to the Bin.
 
 ## Thanks
 
 - The Tibetan model is [Bod_uchen_tesseract](https://huggingface.co/BDRC/Bod_uchen_tesseract) by the Buddhist Digital Resource Center (CC0).
 - The reading engine is [Tesseract](https://github.com/tesseract-ocr/tesseract), through [tesseract.js](https://github.com/naptha/tesseract.js) (both Apache 2.0).
 
-Both are downloaded during installation and are not included here. This project is not affiliated with either.
+Both come inside the app. See [THIRD-PARTY.md](THIRD-PARTY.md) for the details. This project is not affiliated with either.
 
 ## License
 

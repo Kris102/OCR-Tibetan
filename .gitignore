@@ -1,4 +1,5 @@
 node_modules/
+dist/
 *.traineddata
-src/prep
+model.part
 .DS_Store
