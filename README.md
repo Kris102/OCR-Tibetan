@@ -10,7 +10,7 @@ Copy Tibetan text off your Mac's screen. Drag a box around the text, and it is o
 
 macOS can already copy text out of pictures, but not Tibetan. This fills that gap. It is free and works offline once installed; your screenshots never leave your Mac.
 
-It works on plain text, and on white captions over a busy video like this one:
+It works on plain text, and on white text over a busy background, like this:
 
 ![White Tibetan caption over prayer flags and mountains](examples/flags.png)
 
@@ -49,7 +49,7 @@ The first time, macOS asks to let the app see your screen. Allow it in System Se
 It makes mistakes, so check the result against the picture.
 
 - Best on clear, printed-style (Uchen, དབུ་ཅན་) text in straight lines.
-- Over a busy picture, the text must be white or close to it.
+- Over a busy background, the text must be white or close to it.
 - Similar letters can be mixed up, small marks such as the one under གྲྭ can be missed, and very small text is harder.
 - Handwriting and Umê (དབུ་མེད་) are not supported.
 
