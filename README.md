@@ -2,17 +2,25 @@
 
 # OCR Tibetan
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-2C8049)](LICENSE)
+![Platform: macOS](https://img.shields.io/badge/Platform-macOS-2460A8)
+![Script: Tibetan Uchen](https://img.shields.io/badge/Script-Tibetan%20Uchen-BF2F2B)
+
 Copy Tibetan text off your Mac's screen. Drag a box around the text, and it is on your clipboard, ready to paste.
 
 macOS can already copy text out of pictures, but not Tibetan. This fills that gap. It is free and works offline once installed; your screenshots never leave your Mac.
 
 It works on plain text, and on white captions over a busy video like this one:
 
-![White Tibetan caption over a colourful background](examples/busy.png)
+![White Tibetan caption over prayer flags and mountains](examples/flags.png)
+
+What it reads from the caption:
 
 ```
-ང་ཚོས་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།
+ང་ཆོས་བོད་ཡིག་སློབ་སྦྱོང་བྱེད།
 ```
+
+One letter is wrong here: ཚོས came out as ཆོས. That is a typical slip, so give the result a quick check.
 
 ## Install
 
